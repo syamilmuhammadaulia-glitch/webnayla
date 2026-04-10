@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NineFoosionExpo | Premium Product Catalog</title>
+
+    <meta
+      name="description"
+      content="Katalog produk eksklusif dari NineFoosionExpo. Temukan cita rasa unik Pangsit Chilli Oil, Es Comel, dan Gantungan kunci Blindbox."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="bg-mesh">
+      <div class="color-blob blob-1"></div>
+      <div class="color-blob blob-2"></div>
+      <div class="color-blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar glass">
+      <div class="container nav-content">
+        <h1 class="logo">NineFoosion<span>Expo</span></h1>
+        <button id="btn-kasir" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-cash-register"></i> Sistem Kasir
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View (Katalog) -->
+    <main id="katalog-view" class="view-section active">
+      <section class="hero text-center">
+        <span class="badge">Eksklusif & Premium</span>
+        <h2 class="hero-title">Katalog Produk <span>Terbaik</span></h2>
+        <p class="hero-subtitle">
+          Temukan cita rasa dan keunikan di setiap produk kami. Pesan sekarang
+          melalui WhatsApp untuk Fast Response!
+        </p>
+      </section>
+
+      <section class="container">
+        <div id="product-grid" class="product-grid">
+          <!-- Dijenerate via JS -->
+        </div>
+      </section>
+
+      <!-- Team Section -->
+      <section class="container" style="margin-top: 80px">
+        <div
+          class="team-section glass fade-in-up"
+          style="animation-delay: 0.6s"
+        >
+          <div class="team-header text-center">
+            <span class="badge">Tentang Kami</span>
+            <h2 class="section-title" style="margin-bottom: 10px">
+              Tim Kelompok 2 <span>9B1</span>
+            </h2>
+            <p class="hero-subtitle">
+              Persembahan khusus dan karya terbaik dari tim kami untuk
+              kesuksesan NineFoosionExpo.
+            </p>
+          </div>
+
+          <div class="team-content">
+            <div class="team-photo">
+              <!-- Ganti "team.jpeg" dengan nama file foto tim Anda jika ada, atau biarkan img-placeholder jika belum ada -->
+              <img
+                src="team.jpeg"
+                alt="Foto Tim Kelompok 2"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+              <div class="img-placeholder">
+                <i class="fa-solid fa-users"></i>
+                <span>Foto Tim</span>
+              </div>
+            </div>
+            <div class="team-members">
+              <h3>Anggota Tim:</h3>
+              <div class="member-pills">
+                <span class="member-pill">Rayya</span>
+                <span class="member-pill">Chaca</span>
+                <span class="member-pill">Aku</span>
+                <span class="member-pill">Zahra</span>
+                <span class="member-pill">Syifa</span>
+                <span class="member-pill">Neily</span>
+                <span class="member-pill">Kayyisa</span>
+                <span class="member-pill">Nadha</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cashier View -->
+    <main id="kasir-view" class="view-section container fade-in-up" hidden>
+      <div class="kasir-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-laptop-code"></i> Sistem Kasir & Riwayat
+        </h2>
+        <button id="btn-tutup-kasir" class="btn btn-danger">
+          <i class="fa-solid fa-arrow-left"></i> Tutup Kasir
+        </button>
+      </div>
+
+      <div class="kasir-grid">
+        <!-- Kasir Input -->
+        <div class="kasir-card glass">
+          <h3><i class="fa-solid fa-cart-plus"></i> Input Pesanan Baru</h3>
+          <div class="form-group">
+            <label for="pilihan-produk">Pilih Produk</label>
+            <select id="pilihan-produk" class="form-control">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+          <div class="form-group row">
+            <div class="col">
+              <label for="jumlah-produk">Jumlah (Qty)</label>
+              <input
+                type="number"
+                id="jumlah-produk"
+                value="1"
+                min="1"
+                class="form-control"
+              />
+            </div>
+            <div class="col align-bottom">
+              <button id="btn-tambah-pesanan" class="btn btn-primary w-full">
+                <i class="fa-solid fa-plus"></i> Tambah
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kasir History -->
+        <div class="kasir-card glass">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pesanan</h3>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Produk</th>
+                  <th>Jumlah</th>
+                </tr>
+              </thead>
+              <tbody id="riwayat-table">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <a
+      href="https://wa.me/6285772335013?text=Halo%20Kelompok%202%209B1!,%20saya%20mau%20bertanya%20seputar%20produk."
+      target="_blank"
+      class="fab my-pulse"
+      aria-label="Chat via WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal Detail Produk -->
+    <div id="produk-modal" class="modal-overlay" hidden>
+      <div class="modal-content glass-strong transform-scale">
+        <button id="btn-tutup-modal" class="modal-close">&times;</button>
+        <div id="modal-body">
+          <!-- Dijenerate via JS -->
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
